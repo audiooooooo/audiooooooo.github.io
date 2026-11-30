@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en" class="has-navbar-fixed-top">
+
+<head><script src="/livereload.js?mindelay=10&amp;v=2&amp;port=1313&amp;path=livereload" data-no-instant defer></script>
+  <meta charset="utf-8">
+  <title>SHRUB: Steve Duda puts a small Serum on the FM-1 // in love with audio and MIDI since 1999</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Steve Duda, the creator of Serum, is working on Shrub, a mini Serum for the M-VAVE FM-1. Notes from the tester call, the beta and the first updates.">
+  
+  <meta name="keywords" content="shrub, serum, steve duda, xfer records, m-vave, fm-1, wavetable synthesis, custom firmware, vst3">
+  
+  <meta property="og:title" content="SHRUB: Steve Duda puts a small Serum on the FM-1">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="http://localhost:1313/thoughts/shrub-serum-on-the-m-vave-fm-1/">
+  <meta property="og:description" content="Steve Duda, the creator of Serum, is working on Shrub, a mini Serum for the M-VAVE FM-1. Notes from the tester call, the beta and the first updates.">
+  <meta property="og:site_name" content="audio.ooo">
+  <meta name="google-site-verification" content="REgG4I-DhlS9raB6978SUzzOILfVU4j2HcReGanV0jM" />
+  
+  
+  <meta property="og:image" content="http://localhost:1313/thoughts/m-vave-fm-1-pocket-dx7/m-vave-fm-1.png">
+  
+  
+
+  
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        var imageElement = document.getElementById("interactive-image");
+        imageElement.onclick = function () {
+            shakeImage(imageElement);
+        };
+        
+        setInterval(function () {
+            shakeImage(imageElement);
+        }, Math.floor(Math.random() * 10000) + 10000);
+    });
+
+    function shakeImage(element) {
+        element.classList.add('shake');
+        setTimeout(function () {
+            element.classList.remove('shake');
+        }, 500);
+    }
+</script>
+
+  <link rel="alternate" type="application/rss&#43;xml" href="http://localhost:1313/index.xml">
+  
+
+  
+  
+  <link rel="stylesheet" href="http://localhost:1313/css/main.min.7989b3d96e494c59733f87531a947313071d4b8e438339866f701f2882a633fb.css">
+  <link rel="canonical" href="http://localhost:1313/thoughts/shrub-serum-on-the-m-vave-fm-1/">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="mask-icon" href="/safari-pinned-tab.svg" color="#5bbad5">
+  <meta name="msapplication-TileColor" content="#da532c">
+  <meta name="theme-color" content="#ffffff">
+
+</head>
+
+<body>
+
+  <header>
+    <nav class="navbar is-fixed-top" role="navigation" aria-label="main navigation">
+  <div id="navbarBasicExample" class="navbar-brand">
+    <a class="navbar-item center brand-text" href="/">
+      audio.ooo
+    </a>
+    <a role="button" class="navbar-burger" data-target="navMenu" aria-label="menu" aria-expanded="false">
+      <span aria-hidden="true"></span>
+      <span aria-hidden="true"></span>
+      <span aria-hidden="true"></span>
+      <span aria-hidden="true"></span>
+    </a>
+  </div>
+  <div class="navbar-menu" id="navMenu">
+    <a class="navbar-item center" href="/software">
+      SOFTWARE & APPS
+    </a>
+    <a class="navbar-item center" href="/packs">
+      SOUNDS, PACKS & NOISE
+    </a>
+    <a class="navbar-item center" href="/max-patches">
+      MAX PATCHES
+    </a>
+    <a class="navbar-item center" href="/thoughts">
+      THOUGHTS
+    </a>
+  </div>
+</nav>
+
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+
+    
+    const $navbarBurgers = Array.prototype.slice.call(document.querySelectorAll('.navbar-burger'), 0);
+
+    
+    $navbarBurgers.forEach(el => {
+      el.addEventListener('click', () => {
+
+        
+        const target = el.dataset.target;
+        const $target = document.getElementById(target);
+
+        
+        el.classList.toggle('is-active');
+        $target.classList.toggle('is-active');
+
+      });
+    });
+
+  });
+</script>
+  </header>
+
+  <div id="main" class="oihac-main">
+    <div class="container is-fluid">
+      
+<section>
+  <div class="container">
+    <div class="top-breadcrumb">
+  <nav class="breadcrumb has-dot-separator is-centered" aria-label="breadcrumbs">
+    <ul>
+      
+
+
+
+
+
+
+<li>
+  <a href="http://localhost:1313/">audio.ooo</a>
+</li>
+
+
+
+
+<li>
+  <a href="http://localhost:1313/thoughts/">thoughts</a>
+</li>
+
+
+
+
+<li class="is-active">
+  <a href="#" aria-current="page">SHRUB: Steve Duda puts a small Serum on the FM-1</a>
+</li>
+
+
+    </ul>
+  </nav>
+</div>
+
+    <div class="columns">
+      <div class="column is-one-third">
+        <div class='article-sidebar'>
+    
+    <div class="has-ratio has-text-centered is-align-items-center is-flex is-justify-content-center p-0">
+        <img src="http://localhost:1313/thoughts/m-vave-fm-1-pocket-dx7/m-vave-fm-1.png" alt="Placeholder image" class="teaser-image">
+    </div>
+    
+
+    
+    <nav id="TableOfContents">
+  <ul>
+    <li>
+      <ul>
+        <li><a href="#update-13-november-2026-beta-is-out">Update, 13 November 2026: beta is out</a></li>
+        <li><a href="#update-28-november-2026-version-133">Update, 28 November 2026: version 1.33</a></li>
+      </ul>
+    </li>
+  </ul>
+</nav>
+    
+
+    
+    
+</div>
+      </div>
+      <div class="column">
+        <div id="article-body" class="col-sm-9 col-sm-push-3 doc">
+          <h1 itemprop="headline" class="has-text-centered is-size-2-mobile">SHRUB: Steve Duda puts a small Serum on the FM-1</h1>
+
+          <p>I couldn&rsquo;t believe it when I read it. On 24 October 2026 Steve Duda, the creator of Serum, wrote in <a href="https://www.reddit.com/r/MVaveFM1/s/3a2Gjr3RsC">r/MVaveFM1</a> that he is working on <strong>Shrub</strong>, a &ldquo;mini Serum&rdquo; for the FM-1. Synth only, no groovebox features, and free.</p>
+<p>He was looking for testers. It is not a fork of another FM-1 firmware, so bricking the device was a real possibility.</p>
+<h2 id="update-13-november-2026-beta-is-out">Update, 13 November 2026: beta is out</h2>
+<p>Shrub is now available as a <a href="https://www.reddit.com/r/MVaveFM1/s/YC2KmKG7o9">beta</a> at <a href="https://shrub.audio/">shrub.audio</a>. He describes it as a simplified Serum 1 with a few Serum 2 features: the VA filters, the Voice Control section and the Algo Arp. The whole synth is around 600 KB.</p>
+<ul>
+<li>Two wavetable oscillators, sub oscillator and noise</li>
+<li>64 factory wavetables, warp modes, three envelopes, four LFOs and a mod matrix</li>
+<li>Seven-slot FX rack, motion sequencer and arp</li>
+<li>Around 100 presets, and Serum 1 presets (<code>.fxp</code>) can be imported</li>
+<li>Four-note polyphony at the start</li>
+</ul>
+
+
+
+<a href="https://shrub.audio/">
+    <img src="/thoughts/shrub-serum-on-the-m-vave-fm-1/shrub-logo.png" 
+        alt="SHRUB logo: the word SHRUB in green pixel-style letters on a dark gray grainy background"
+        title="SHRUB by Xfer Records"
+        style="width: 100%; height: auto; border-radius: 12px;"
+    />
+</a>
+
+<p>It is installed from the browser over USB (Chrome or Edge), at your own risk. There is also a web editor and librarian. Shrub is closed source, at least for now, but should always stay free.</p>
+<h2 id="update-28-november-2026-version-133">Update, 28 November 2026: version 1.33</h2>
+<p>Two weeks later the beta is at version 1.33. A few things I like:</p>
+<ul>
+<li><strong>16 voices</strong> since 1.32, and poly unison patches now play full chords.</li>
+<li><strong>Memory is tight.</strong> For the sub oscillator&rsquo;s direct out the delay got a bit shorter (556 to 550 ms). Duda says the chip is a &ldquo;Talking Toy&rdquo; chip, and that is also why there are no drums.</li>
+<li><strong>The pitch maths got cheaper:</strong> 7 multiplies instead of 27 per calculation.</li>
+<li><strong>A second core.</strong> Some original FM-1 units have a second core which sometimes reads memory wrong. Shrub now notices this and switches it off.</li>
+<li><strong>MIDI clock</strong> over USB, TRS MIDI and Bluetooth.</li>
+</ul>
+<p>The VST3 version is gone. People thought it was an instrument plugin, and it didn&rsquo;t perform well. If you want to try Shrub on a computer, there is an emulator: <a href="https://shrub.audio/fm1ception/">FM1ception</a>.</p>
+<p>He also plans a &ldquo;90&rsquo;s keyboard workstation&rdquo; firmware. Shrub would be the one for sound design, the workstation the one for song ideas.</p>
+
+
+          <hr>
+
+          <div class="timeline-container">
+            <div class="timeline-box">
+              <div class="date">Sun, October 25, 2026</div>
+              <div class="subtext">🚧 thought drafted</div>
+            </div>
+            
+            <div class="timeline-box">
+              <div class="date">Sat, November 28, 2026</div>
+              <div class="subtext">🌎 published</div>
+            </div>
+            
+            
+            <div class="timeline-box">
+              <div class="date">Sat, November 28, 2026</div>
+              <div class="subtext">🔨 last modified</div>
+            </div>
+            
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+    </div>
+  </div>
+
+  <footer class="has-text-centered">
+    <p>Ever wondered who's behind the scenes of <strong>audio.ooo</strong>? Well, it's someone who's been madly in
+        love with audio and MIDI since 1999 - talk about a long-term relationship! For more thrilling tales and less
+        thrilling legalities, check out the <a href="/blabla/imprint">Imprint</a> or the <a
+            href="/blabla/privacy">Privacy Statement</a>.
+        And because it's hip and happening, catch the oversharing on <a
+            href="https://www.instagram.com/audiooooooooooooo/">Instagram</a>.
+        Now, back to the regularly scheduled programming of bleeps and bloops. And feel free to check the tiny <a
+            href="/blabla/glossary"><strong>audioooo glossary</strong></a>.
+        And if you are interested in special series take a look at:
+
+        
+            <a href="http://localhost:1313/series/ideadump/"><strong>Idea dump</strong></a>.
+        
+            <a href="http://localhost:1313/series/m-vave-fm-1/"><strong>M-VAVE FM-1</strong></a>.
+        
+            <a href="http://localhost:1313/series/sound-driven-animation/"><strong>Sound Driven Animation</strong></a>.
+        
+
+    </p>
+</footer>
+
+<div class="container">
+    <div class="image-container">
+        <img class="custom-image" src="/cat-with-tail.png" onclick="shakeImage(this)" id="interactive-image">
+    </div>
+    <div class="header-title has-text-centered">
+        in love with audio & MIDI since 1999
+    </div>
+</div>
+
+</body>
+
+</html>

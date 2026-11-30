@@ -8,7 +8,17 @@
 &lt;ul&gt;
 &lt;li&gt;&lt;strong&gt;&lt;a href="https://audio.ooo/support/spule/"&gt;SPULE&lt;/a&gt;&lt;/strong&gt; – the reel-to-reel tape recorder for iOS&lt;/li&gt;
 &lt;li&gt;&lt;strong&gt;&lt;a href="https://audio.ooo/support/cc-pal/"&gt;CC PAL&lt;/a&gt;&lt;/strong&gt; – MIDI and OSC control change sliders&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;&lt;a href="https://audio.ooo/support/xy-pal/"&gt;X/Y PAL&lt;/a&gt;&lt;/strong&gt; – X/Y pad MIDI controller (manual and FAQ)&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;a href="https://audio.ooo/support/xy-pal/"&gt;X/Y PAL&lt;/a&gt;&lt;/strong&gt; – X/Y pad MIDI and OSC controller (manual and FAQ)&lt;/li&gt;
 &lt;/ul&gt;
 &lt;p&gt;Each page has a FAQ, known issues, the release notes and a short guide on how to report a bug.&lt;/p&gt;
-&lt;p&gt;Want to talk to other users or share what you made? See the &lt;a href="https://audio.ooo/support/community/"&gt;Community&lt;/a&gt; page.&lt;/p&gt;</description></item><item><title>Links</title><link>https://audio.ooo/links/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://audio.ooo/links/</guid><description/></item></channel></rss>
+&lt;p&gt;Can&amp;rsquo;t find your answer? Write to &lt;a class="obf-email" href="#" rel="nofollow noindex" data-e="aGV5QGF1ZGlvLm9vbw=="&gt;hey [at] audio [dot] ooo&lt;/a&gt;&lt;script&gt;
+document.addEventListener('DOMContentLoaded', function () {
+document.querySelectorAll('a.obf-email').forEach(function (a) {
+try {
+var addr = atob(a.getAttribute('data-e'));
+a.href = 'mailto:' + addr;
+a.textContent = addr;
+} catch (e) { }
+});
+});
+&lt;/script&gt;. Please include the app version, your iOS version and your device.&lt;/p&gt;</description></item><item><title>Links</title><link>https://audio.ooo/links/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://audio.ooo/links/</guid><description/></item></channel></rss>

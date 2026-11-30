@@ -1,5 +1,5 @@
 // midi-osc-monitor.js
-// MIT License, Copyright (c) 2026 AUDIO.OOO (https://audio.ooo). See LICENSE.
+// MIT License, Copyright (c) 2026 AUDIO.OOO (https://audio.ooo). License text in README.md.
 // Engine for midi-osc-monitor.maxpat (Max 9.x, [v8] object). Keep both files in one folder.
 //
 // Threading: [v8] runs in Max's low-priority (main) thread. To keep the timing
