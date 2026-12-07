@@ -47,7 +47,7 @@
 
   
   
-  <link rel="stylesheet" href="http://localhost:1313/css/main.min.7989b3d96e494c59733f87531a947313071d4b8e438339866f701f2882a633fb.css">
+  <link rel="stylesheet" href="http://localhost:1313/css/main.min.75bd29202009132afe522ccc72e1b260f33ea859d292819ecf24bbba5f0ff8a5.css">
   <link rel="canonical" href="http://localhost:1313/thoughts/m-vave-fm-1-firmware-v16/">
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
@@ -153,7 +153,9 @@
   </nav>
 </div>
 
+    
     <div class="columns">
+      
       <div class="column is-one-third">
         <div class='article-sidebar'>
     
@@ -179,6 +181,7 @@
     
 </div>
       </div>
+      
       <div class="column">
         <div id="article-body" class="col-sm-9 col-sm-push-3 doc">
           <h1 itemprop="headline" class="has-text-centered is-size-2-mobile">M-VAVE FM-1 firmware V16: from one sound to eight</h1>
@@ -196,38 +199,38 @@
 <h2 id="careful-with-the-midi-cc-map">Careful with the MIDI CC map</h2>
 <p>The FX now listen to CC 70–93 on the FX channel:</p>
 <table>
-  <thead>
-      <tr>
-          <th>Effect</th>
-          <th>CCs</th>
-      </tr>
-  </thead>
-  <tbody>
-      <tr>
-          <td>Filter</td>
-          <td>70–73</td>
-      </tr>
-      <tr>
-          <td>Reverb</td>
-          <td>74–77</td>
-      </tr>
-      <tr>
-          <td>Delay</td>
-          <td>78–81</td>
-      </tr>
-      <tr>
-          <td>Distortion</td>
-          <td>82–85</td>
-      </tr>
-      <tr>
-          <td>Chorus</td>
-          <td>86–89</td>
-      </tr>
-      <tr>
-          <td>Phaser</td>
-          <td>90–93</td>
-      </tr>
-  </tbody>
+	<thead>
+			<tr>
+					<th>Effect</th>
+					<th>CCs</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>Filter</td>
+					<td>70–73</td>
+			</tr>
+			<tr>
+					<td>Reverb</td>
+					<td>74–77</td>
+			</tr>
+			<tr>
+					<td>Delay</td>
+					<td>78–81</td>
+			</tr>
+			<tr>
+					<td>Distortion</td>
+					<td>82–85</td>
+			</tr>
+			<tr>
+					<td>Chorus</td>
+					<td>86–89</td>
+			</tr>
+			<tr>
+					<td>Phaser</td>
+					<td>90–93</td>
+			</tr>
+	</tbody>
 </table>
 <p>The older MIDI implementation chart (<code>FM-1_MIDI_EN</code>) still shows CC 0–23. That mapping is gone in V16, so a controller template or a Max patch for the old map needs new numbers.</p>
 <p>From that chart these things still apply:</p>
