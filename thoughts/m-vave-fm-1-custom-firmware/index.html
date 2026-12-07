@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en" class="has-navbar-fixed-top">
+
+<head><script src="/livereload.js?mindelay=10&amp;v=2&amp;port=1313&amp;path=livereload" data-no-instant defer></script>
+  <meta charset="utf-8">
+  <title>M-VAVE FM-1: everybody writes their own firmware // in love with audio and MIDI since 1999</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Baud Girl showed that the M-VAVE FM-1 can run custom firmware. Then it exploded: Felucca, Hortator, JIANT, Groove OS. And M-VAVE answered with FM1 Open, an official SDK and a browser Workbench.">
+  
+  <meta name="keywords" content="m-vave, fm-1, custom firmware, open source firmware, fm1 open, fm-1 workbench, felucca, baud girl, jieli, dexed, embedded audio">
+  
+  <meta property="og:title" content="M-VAVE FM-1: everybody writes their own firmware">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="http://localhost:1313/thoughts/m-vave-fm-1-custom-firmware/">
+  <meta property="og:description" content="Baud Girl showed that the M-VAVE FM-1 can run custom firmware. Then it exploded: Felucca, Hortator, JIANT, Groove OS. And M-VAVE answered with FM1 Open, an official SDK and a browser Workbench.">
+  <meta property="og:site_name" content="audio.ooo">
+  <meta name="google-site-verification" content="REgG4I-DhlS9raB6978SUzzOILfVU4j2HcReGanV0jM" />
+  
+  
+  <meta property="og:image" content="http://localhost:1313/thoughts/m-vave-fm-1-pocket-dx7/m-vave-fm-1.png">
+  
+  
+
+  
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        var imageElement = document.getElementById("interactive-image");
+        imageElement.onclick = function () {
+            shakeImage(imageElement);
+        };
+        
+        setInterval(function () {
+            shakeImage(imageElement);
+        }, Math.floor(Math.random() * 10000) + 10000);
+    });
+
+    function shakeImage(element) {
+        element.classList.add('shake');
+        setTimeout(function () {
+            element.classList.remove('shake');
+        }, 500);
+    }
+</script>
+
+  <link rel="alternate" type="application/rss&#43;xml" href="http://localhost:1313/index.xml">
+  
+
+  
+  
+  <link rel="stylesheet" href="http://localhost:1313/css/main.min.7989b3d96e494c59733f87531a947313071d4b8e438339866f701f2882a633fb.css">
+  <link rel="canonical" href="http://localhost:1313/thoughts/m-vave-fm-1-custom-firmware/">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="mask-icon" href="/safari-pinned-tab.svg" color="#5bbad5">
+  <meta name="msapplication-TileColor" content="#da532c">
+  <meta name="theme-color" content="#ffffff">
+
+</head>
+
+<body>
+
+  <header>
+    <nav class="navbar is-fixed-top" role="navigation" aria-label="main navigation">
+  <div id="navbarBasicExample" class="navbar-brand">
+    <a class="navbar-item center brand-text" href="/">
+      audio.ooo
+    </a>
+    <a role="button" class="navbar-burger" data-target="navMenu" aria-label="menu" aria-expanded="false">
+      <span aria-hidden="true"></span>
+      <span aria-hidden="true"></span>
+      <span aria-hidden="true"></span>
+      <span aria-hidden="true"></span>
+    </a>
+  </div>
+  <div class="navbar-menu" id="navMenu">
+    <a class="navbar-item center" href="/software">
+      SOFTWARE & APPS
+    </a>
+    <a class="navbar-item center" href="/packs">
+      SOUNDS, PACKS & NOISE
+    </a>
+    <a class="navbar-item center" href="/max-patches">
+      MAX PATCHES
+    </a>
+    <a class="navbar-item center" href="/thoughts">
+      THOUGHTS
+    </a>
+  </div>
+</nav>
+
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+
+    
+    const $navbarBurgers = Array.prototype.slice.call(document.querySelectorAll('.navbar-burger'), 0);
+
+    
+    $navbarBurgers.forEach(el => {
+      el.addEventListener('click', () => {
+
+        
+        const target = el.dataset.target;
+        const $target = document.getElementById(target);
+
+        
+        el.classList.toggle('is-active');
+        $target.classList.toggle('is-active');
+
+      });
+    });
+
+  });
+</script>
+  </header>
+
+  <div id="main" class="oihac-main">
+    <div class="container is-fluid">
+      
+<section>
+  <div class="container">
+    <div class="top-breadcrumb">
+  <nav class="breadcrumb has-dot-separator is-centered" aria-label="breadcrumbs">
+    <ul>
+      
+
+
+
+
+
+
+<li>
+  <a href="http://localhost:1313/">audio.ooo</a>
+</li>
+
+
+
+
+<li>
+  <a href="http://localhost:1313/thoughts/">thoughts</a>
+</li>
+
+
+
+
+<li class="is-active">
+  <a href="#" aria-current="page">M-VAVE FM-1: everybody writes their own firmware</a>
+</li>
+
+
+    </ul>
+  </nav>
+</div>
+
+    <div class="columns">
+      <div class="column is-one-third">
+        <div class='article-sidebar'>
+    
+    <div class="has-ratio has-text-centered is-align-items-center is-flex is-justify-content-center p-0">
+        <img src="http://localhost:1313/thoughts/m-vave-fm-1-pocket-dx7/m-vave-fm-1.png" alt="Placeholder image" class="teaser-image">
+    </div>
+    
+
+    
+    <nav id="TableOfContents">
+  <ul>
+    <li>
+      <ul>
+        <li><a href="#how-it-started">How it started</a></li>
+        <li><a href="#a-small-selection">A small selection</a></li>
+        <li><a href="#fm1-open">FM1 Open</a></li>
+        <li><a href="#before-flashing">Before flashing</a></li>
+        <li><a href="#why-i-like-this">Why I like this</a></li>
+      </ul>
+    </li>
+  </ul>
+</nav>
+    
+
+    
+    
+</div>
+      </div>
+      <div class="column">
+        <div id="article-body" class="col-sm-9 col-sm-push-3 doc">
+          <h1 itemprop="headline" class="has-text-centered is-size-2-mobile">M-VAVE FM-1: everybody writes their own firmware</h1>
+
+          <p>Since my first thought about the FM-1 a lot has happened. The little box now runs VA synths, drum machines, grooveboxes and even an Omnichord. Most of it is not from M-VAVE.</p>
+<h2 id="how-it-started">How it started</h2>
+<p>On 27 September 2026 <a href="https://baudgirl.com/work/FM-1+VA">Baud Girl</a> released <strong>FM-1+VA</strong> and <a href="https://www.reddit.com/r/synthesizers/s/zh9YUzmWpQ">posted it in r/synthesizers</a>. It is an unofficial firmware with a virtual analog engine, a new UI concept and a better sequencer. It was the first custom firmware I saw. After that new ones showed up almost every week, and a lot of them were written with AI coding assistants.</p>
+<p>Others took a closer look at the hardware. The <a href="https://github.com/AL-255/FM-1-RE">FM-1-RE</a> project found a JieLi AC791N/WL82 chip inside and an FM engine based on Dexed/msfa. So the DX7 compatibility comes from a real DX7 emulation.</p>
+<h2 id="a-small-selection">A small selection</h2>
+<ul>
+<li><a href="https://github.com/hugelton/Felucca">Felucca</a> by Leo Kuroshita. A multitimbral sequencer with a web app for backup and samples. Several other firmwares build on it.</li>
+<li><a href="https://github.com/DeadActive/hortator">Hortator</a>: an eight-track drum machine, built on Felucca.</li>
+<li><a href="https://github.com/juanjiant-bit/JIANT">JIANT FM</a>: an experimental firmware with a floatbeat engine.</li>
+<li><strong>Groove OS</strong>: a commercial (29 $) eight-track groovebox firmware.</li>
+<li>Omnichord, dub and X0X-style firmwares, and more.</li>
+</ul>
+<p>Many of them come with a browser emulator, so you can try them before flashing. I really like that.</p>
+<h2 id="fm1-open">FM1 Open</h2>
+<p>On 20 October 2026 M-VAVE released <strong><a href="https://github.com/m-vave/fm1_open">FM1 Open</a></strong>: an official open firmware branch, an SDK, and a browser-based <strong><a href="https://open.m-vave.com/fm1-workbench">FM-1 Workbench</a></strong> to edit sounds, patterns and samples and to flash firmware.</p>
+<p>The app code is GPLv3, the boot and recovery resources are Apache-2.0. Only the FM engine itself stays a closed binary. This reminds me of the <a href="/thoughts/polyend-tracker-ce-open-source/">Polyend Tracker CE</a>.</p>
+<h2 id="before-flashing">Before flashing</h2>
+<ul>
+<li>Third-party firmware is at your own risk. Most projects say so.</li>
+<li>M-VAVE&rsquo;s official updater brings you back to the stock firmware.</li>
+<li>Don&rsquo;t unplug the FM-1 during an update. The reverse engineering notes say there is no proven recovery for interrupted writes.</li>
+<li>Back up your sounds first. They may not survive a firmware switch.</li>
+</ul>
+<h2 id="why-i-like-this">Why I like this</h2>
+<p>A cheap box, a decent screen, enough encoders, a DX7 engine, and now an official SDK. As an audio developer I find two things interesting: DSP with tight limits, where every effect has to fit, and the tools around it, like browser emulators and web installers.</p>
+<p>Maybe I&rsquo;ll try my own little firmware. We&rsquo;ll see.</p>
+
+
+          <hr>
+
+          <div class="timeline-container">
+            <div class="timeline-box">
+              <div class="date">Tue, October 20, 2026</div>
+              <div class="subtext">🚧 thought drafted</div>
+            </div>
+            
+            <div class="timeline-box">
+              <div class="date">Sat, November 28, 2026</div>
+              <div class="subtext">🌎 published</div>
+            </div>
+            
+            
+            <div class="timeline-box">
+              <div class="date">Sat, November 28, 2026</div>
+              <div class="subtext">🔨 last modified</div>
+            </div>
+            
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+    </div>
+  </div>
+
+  <footer class="has-text-centered">
+    <p>Ever wondered who's behind the scenes of <strong>audio.ooo</strong>? Well, it's someone who's been madly in
+        love with audio and MIDI since 1999 - talk about a long-term relationship! For more thrilling tales and less
+        thrilling legalities, check out the <a href="/blabla/imprint">Imprint</a> or the <a
+            href="/blabla/privacy">Privacy Statement</a>.
+        And because it's hip and happening, catch the oversharing on <a
+            href="https://www.instagram.com/audiooooooooooooo/">Instagram</a>.
+        Now, back to the regularly scheduled programming of bleeps and bloops. And feel free to check the tiny <a
+            href="/blabla/glossary"><strong>audioooo glossary</strong></a>.
+        And if you are interested in special series take a look at:
+
+        
+            <a href="http://localhost:1313/series/ideadump/"><strong>Idea dump</strong></a>.
+        
+            <a href="http://localhost:1313/series/m-vave-fm-1/"><strong>M-VAVE FM-1</strong></a>.
+        
+            <a href="http://localhost:1313/series/sound-driven-animation/"><strong>Sound Driven Animation</strong></a>.
+        
+
+    </p>
+</footer>
+
+<div class="container">
+    <div class="image-container">
+        <img class="custom-image" src="/cat-with-tail.png" onclick="shakeImage(this)" id="interactive-image">
+    </div>
+    <div class="header-title has-text-centered">
+        in love with audio & MIDI since 1999
+    </div>
+</div>
+
+</body>
+
+</html>
