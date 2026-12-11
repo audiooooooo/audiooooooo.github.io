@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en" class="has-navbar-fixed-top">
+
+<head><script src="/livereload.js?mindelay=10&amp;v=2&amp;port=1313&amp;path=livereload" data-no-instant defer></script>
+  <meta charset="utf-8">
+  <title>Part II: Sound driven animations. Meet TiXL. // in love with audio and MIDI since 1999</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A first look at TiXL (formerly Tooll3), a free, open source real-time motion graphics tool. What it is, how its audio graph and the AudioReaction operator work, MIDI clock sync, and what to expect on a Mac today.">
+  
+  <meta name="keywords" content="TiXL, Tooll3, audio reactive, real-time motion graphics, VJ, AudioReaction, MIDI clock, open source">
+  
+  <meta property="og:title" content="Part II: Sound driven animations. Meet TiXL.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="http://localhost:1313/thoughts/sound-driven-animations-with-tixl/">
+  <meta property="og:description" content="A first look at TiXL (formerly Tooll3), a free, open source real-time motion graphics tool. What it is, how its audio graph and the AudioReaction operator work, MIDI clock sync, and what to expect on a Mac today.">
+  <meta property="og:site_name" content="audio.ooo">
+  <meta name="google-site-verification" content="REgG4I-DhlS9raB6978SUzzOILfVU4j2HcReGanV0jM" />
+  
+  
+  
+
+  
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        var imageElement = document.getElementById("interactive-image");
+        imageElement.onclick = function () {
+            shakeImage(imageElement);
+        };
+        
+        setInterval(function () {
+            shakeImage(imageElement);
+        }, Math.floor(Math.random() * 10000) + 10000);
+    });
+
+    function shakeImage(element) {
+        element.classList.add('shake');
+        setTimeout(function () {
+            element.classList.remove('shake');
+        }, 500);
+    }
+</script>
+
+  <link rel="alternate" type="application/rss&#43;xml" href="http://localhost:1313/index.xml">
+  
+
+  
+  
+  
+  <link rel="stylesheet" href="http://localhost:1313/css/main.min.8b1e25589c9e38e9aabe385e306feb8814151bb9eda82b189acc99e9414b4943.css">
+  <link rel="canonical" href="http://localhost:1313/thoughts/sound-driven-animations-with-tixl/">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="mask-icon" href="/safari-pinned-tab.svg" color="#5bbad5">
+  <meta name="msapplication-TileColor" content="#da532c">
+  <meta name="theme-color" content="#ffffff">
+
+</head>
+
+<body>
+
+  <header>
+    <nav class="navbar is-fixed-top" role="navigation" aria-label="main navigation">
+  <div id="navbarBasicExample" class="navbar-brand">
+    <a class="navbar-item center brand-text" href="/">
+      audio.ooo
+    </a>
+    <a role="button" class="navbar-burger" data-target="navMenu" aria-label="menu" aria-expanded="false">
+      <span aria-hidden="true"></span>
+      <span aria-hidden="true"></span>
+      <span aria-hidden="true"></span>
+      <span aria-hidden="true"></span>
+    </a>
+  </div>
+  <div class="navbar-menu" id="navMenu">
+    <a class="navbar-item center" href="/software/">
+      SOFTWARE
+    </a>
+    <a class="navbar-item center" href="/sounds/">
+      SOUNDS
+    </a>
+    <a class="navbar-item center" href="/max-patches">
+      MAX PATCHES
+    </a>
+    <a class="navbar-item center" href="/thoughts">
+      THOUGHTS
+    </a>
+  </div>
+</nav>
+
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+
+    
+    const $navbarBurgers = Array.prototype.slice.call(document.querySelectorAll('.navbar-burger'), 0);
+
+    
+    $navbarBurgers.forEach(el => {
+      el.addEventListener('click', () => {
+
+        
+        const target = el.dataset.target;
+        const $target = document.getElementById(target);
+
+        
+        el.classList.toggle('is-active');
+        $target.classList.toggle('is-active');
+
+      });
+    });
+
+  });
+</script>
+  </header>
+
+  <div id="main" class="oihac-main">
+    <div class="container is-fluid">
+      
+<section>
+  <div class="container">
+    <div class="top-breadcrumb">
+  <nav class="breadcrumb has-dot-separator is-centered" aria-label="breadcrumbs">
+    <ul>
+      
+
+
+
+
+
+
+<li>
+  <a href="http://localhost:1313/">audio.ooo</a>
+</li>
+
+
+
+
+<li>
+  <a href="http://localhost:1313/thoughts/">thoughts</a>
+</li>
+
+
+
+
+<li class="is-active">
+  <a href="#" aria-current="page">Part II: Sound driven animations. Meet TiXL.</a>
+</li>
+
+
+    </ul>
+  </nav>
+</div>
+
+    
+    <div class="columns">
+      
+      <div class="column is-one-third">
+        <div class='article-sidebar'>
+    
+
+    
+    <nav id="TableOfContents">
+  <ul>
+    <li>
+      <ul>
+        <li><a href="#what-is-tixl">What is TiXL?</a></li>
+        <li><a href="#why-it-fits-sound-driven-animation">Why it fits &ldquo;Sound Driven Animation&rdquo;</a></li>
+        <li><a href="#playing-it-live-midi-and-clock">Playing it live: MIDI and clock</a></li>
+        <li><a href="#the-mac-question">The Mac question</a></li>
+        <li><a href="#where-to-start">Where to start</a></li>
+        <li><a href="#next-time">Next time</a></li>
+      </ul>
+    </li>
+  </ul>
+</nav>
+    
+
+    
+    
+</div>
+      </div>
+      
+      <div class="column">
+        <div id="article-body" class="col-sm-9 col-sm-push-3 doc">
+          <h1 itemprop="headline" class="has-text-centered is-size-2-mobile">Part II: Sound driven animations. Meet TiXL.</h1>
+
+          <p>Part II of my &ldquo;Sound Driven Animation&rdquo; series. <a href="/thoughts/create-animations-with-cavalry/">Last time</a> it was Cavalry.
+This time it&rsquo;s a tool I stumbled over while reading way too many docs at night: <a href="https://tixl.app">TiXL</a>.</p>
+<p>This is only the introduction. What is it, why does it fit here, and what does a person who mostly makes bleeps and
+bloops need to know before opening it? The hands-on part comes next.</p>
+<hr>
+<h2 id="what-is-tixl">What is TiXL?</h2>
+<p>TiXL is a free, open source (MIT) tool for real-time motion graphics. You might know it under its old name: it is
+Tooll3, renamed to TiXL in May 2025 together with version 4. It is mainly developed by Thomas Mann
+(<a href="https://github.com/pixtur">pixtur</a>) and a growing group of contributors, and the source is on
+<a href="https://github.com/tixl3d/tixl">GitHub</a>.</p>
+<p>The idea, in my words: you build visuals by connecting <strong>operators</strong> in a graph (yes, nodes again), and the graph is
+evaluated every frame. But unlike a pure patching tool you also get a proper <strong>timeline with keyframes</strong>. So it sits
+somewhere between TouchDesigner (live, patching) and Cavalry or After Effects (timeline, animation). That middle spot
+is exactly what makes it interesting for this series.</p>
+<p>What you can do with the result:</p>
+<ul>
+<li>play it live (VJing, installations) with fullscreen output windows,</li>
+<li>render it to video or image sequences,</li>
+<li>or export the whole thing as a small standalone executable.</li>
+</ul>
+<h2 id="why-it-fits-sound-driven-animation">Why it fits &ldquo;Sound Driven Animation&rdquo;</h2>
+<p>Most visual tools treat audio as an add-on. In TiXL audio has its own little graph:</p>
+<ul>
+<li><strong>Clips on the timeline.</strong> Drop an mp3, wav or ogg on the timeline and you get an <code>AudioClip</code> operator. One clip can
+be marked as the <strong>main soundtrack</strong>.</li>
+<li><strong>Mixing inside the graph.</strong> Clips can go into an <code>AudioBus</code>, be grouped with <code>CombineAudio</code>, and run through inserts
+like <code>AudioReverb</code>, <code>AudioEcho</code> and <code>AudioCompressor</code>. There is even ducking (<code>DuckAudioLevel</code>). An audio guy feels
+at home.</li>
+<li><strong>Reacting to it.</strong> <code>AudioReaction</code> turns the analysis (beats, bass, highs) into values you can wire to any
+parameter. It has output modes like <em>Pulse</em>, <em>Level</em> and <em>AccumulatedLevel</em>, plus a <code>WasHit</code> output to fire
+triggered animations. <code>AudioLevel</code> meters the signal wherever it sits in the chain.</li>
+<li><strong>Per stem.</strong> Wire a single source into <code>AudioReaction</code> and it only listens to that one. So the stem trick from the
+Cavalry part (one Ableton export per instrument) should work here too. Kick moves one thing, hi-hat another.</li>
+</ul>
+<p>The part I like most: it depends on the project type what gets analysed.</p>
+<ul>
+<li>In an <strong>Animation</strong> project TiXL analyses the main soundtrack <strong>frame-accurately</strong>, also while rendering a video.
+No &ldquo;the render doesn&rsquo;t match the preview&rdquo; surprises.</li>
+<li>In a <strong>Live</strong> project it listens to the audio input device instead (mic, line-in, or whatever your interface sends).</li>
+</ul>
+<h2 id="playing-it-live-midi-and-clock">Playing it live: MIDI and clock</h2>
+<p>For live use TiXL speaks MIDI, OSC, Art-Net/sACN/DMX and more. Two things caught my eye as a musician:</p>
+<ul>
+<li><code>LinkToMidiTime</code> follows an incoming <strong>MIDI clock</strong>, from Ableton for example. TiXL counts time internally in
+<strong>bars</strong>, so animations stay locked to the tempo. <code>SetBpm</code> switches tempos between tracks.</li>
+<li><code>MidiInput</code> maps controller values (0–127 → 0–1), and you can bind a parameter to MIDI by dragging it onto the
+canvas. Launchpad and APC style controllers are mentioned in the docs.</li>
+</ul>
+<p>Add Snapshots (save and recall the whole state) and you have the basics of a VJ set.</p>
+<h2 id="the-mac-question">The Mac question</h2>
+<p>Here&rsquo;s the honest part, since I&rsquo;m mostly on Apple hardware. <strong>Windows is the main platform</strong>, where everything works.
+Linux is a native preview, and macOS is an <strong>early native preview for Apple Silicon only</strong>, rendering via Vulkan on
+top of Metal (MoltenVK).</p>
+<p>Things to know on the Mac (as of December 2026):</p>
+<ul>
+<li>MIDI, OSC, DMX and serial work. Mic and line-in work too.</li>
+<li>System audio (loopback) doesn&rsquo;t work yet. Route it through a virtual device like
+<a href="https://existential.audio/blackhole/">BlackHole</a> and select that as input.</li>
+<li>Video export is partial (no H.264 yet), Syphon is planned, Spout is Windows only.</li>
+</ul>
+<p>So for me: fine to learn and play, but I&rsquo;d test well before trusting it on stage with a Mac.</p>
+<h2 id="where-to-start">Where to start</h2>
+<ul>
+<li><a href="https://help.tixl.app/">TiXL documentation</a>, especially <em>Getting started</em> and the <a href="https://help.tixl.app/using/Audio/">Audio</a> page</li>
+<li><a href="https://help.tixl.app/using/LivePerformances/">Live performances</a> for MIDI, clock and outputs</li>
+<li><a href="https://help.tixl.app/install/PlatformSupport/">Platform support</a> before you install on a Mac or Linux</li>
+<li>The <a href="https://discord.gg/YmSyQdeH3S">Discord</a>, which is where the community lives</li>
+</ul>
+<h2 id="next-time">Next time</h2>
+<p>I&rsquo;ll take the same four-stem Ableton track from Part I (kick, clap, hi-hat, pad) and build it in TiXL. Then we can
+compare: timeline-first Cavalry vs. graph-plus-timeline TiXL. And maybe I finally find out what &ldquo;AccumulatedLevel&rdquo;
+does to a pad sound. :)</p>
+
+
+          <hr>
+
+          <div class="timeline-container">
+            <div class="timeline-box">
+              <div class="date">Fri, December 11, 2026</div>
+              <div class="subtext">🚧 thought drafted</div>
+            </div>
+            
+            <div class="timeline-box">
+              <div class="date">Fri, December 11, 2026</div>
+              <div class="subtext">🌎 published</div>
+            </div>
+            
+            
+            <div class="timeline-box">
+              <div class="date">Fri, December 11, 2026</div>
+              <div class="subtext">🔨 last modified</div>
+            </div>
+            
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+    </div>
+  </div>
+
+  <footer class="has-text-centered">
+    <p>Ever wondered who's behind the scenes of <strong>audio.ooo</strong>? Well, it's someone who's been madly in
+        love with audio and MIDI since 1999 - talk about a long-term relationship! For more thrilling tales and less
+        thrilling legalities, check out the <a href="/blabla/imprint">Imprint</a> or the <a
+            href="/blabla/privacy">Privacy Statement</a>.
+        And because it's hip and happening, catch the oversharing on <a
+            href="https://www.instagram.com/audiooooooooooooo/">Instagram</a>.
+        Now, back to the regularly scheduled programming of bleeps and bloops. And feel free to check the tiny <a
+            href="/blabla/glossary"><strong>audioooo glossary</strong></a>.
+        And if you are interested in special series take a look at:
+
+        
+            <a href="http://localhost:1313/series/ideadump/"><strong>Idea dump</strong></a>.
+        
+            <a href="http://localhost:1313/series/m-vave-fm-1/"><strong>M-VAVE FM-1</strong></a>.
+        
+            <a href="http://localhost:1313/series/sound-driven-animation/"><strong>Sound Driven Animation</strong></a>.
+        
+
+    </p>
+</footer>
+
+<div class="container">
+    <div class="image-container">
+        <img class="custom-image" src="/cat-with-tail.png" onclick="shakeImage(this)" id="interactive-image">
+    </div>
+    <div class="header-title has-text-centered">
+        in love with audio & MIDI since 1999
+    </div>
+</div>
+
+</body>
+
+</html>
